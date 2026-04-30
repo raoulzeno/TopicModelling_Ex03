@@ -1,6 +1,6 @@
 Task 2:
 - re.sub has errors concerning invalid escape sequnces (\S etc.). This could be solved using r-strings. But the removal works anyways. This could be a source of errors in preprocessing later on.
-- There is a discussion in research whether or not lemmatization yields better result in Topic Modelling, especially for languages that are heavily inflected (see for example https://ceur-ws.org/Vol-2865/paper6.pdf)
+- There is a discussion in research whether or not lemmatization yields better result in Topic Modelling, especially for languages that are heavily inflected (see for example Wo)
 - The topics output by LDAModel() aren't as segregated as expected: While Topic 0 (Christianity) and Topic 3 (MidEast) are clear, Topic 1 contains keywords such as "like" and "write" which don't indicate any specific topic. Generally,
 it is hard to extrapolate a topic label for 1. Similarly, Topic 2 is ambiguous: Although the keyword "hockey" is present, the keyword "bike" makes it hard to distinguish whether this is to represent "Motorcycles" or "Hockey".
 - I would extend the stopword list with more words that are strictly not in the nltk stopword list to include words with low topical meaning (such as "like")
@@ -64,5 +64,8 @@ Notes:
 
 Problems:
 - Extracted keywords (for topics) irrelevant, with low meaning, at least 1 out of 8 is usually filler words or very short words.
-- Sentence Topic COloring for Documents failed
-- 
+- Sentence Topic Coloring for Documents failed, somehow it works again
+- Low coherence scores -> finetuning of hyperparameters with the help of Gemini (for explaining alpha and eta hyperparameters as found here: https://stackoverflow.com/questions/65014553/how-to-tune-the-parameters-for-gensim-ldamulticore-in-python)
+
+Insights:
+- With the finetuning I managed to get a coherence score of 0.399, which I actually can't really place. The score appears to be dependent on the data: https://www.baeldung.com/cs/topic-modeling-coherence-score#:~:text=There%20is%20no,maximize%20this%20score.

@@ -9,6 +9,7 @@ debugpy==1.8.20
 decorator==5.2.1
 executing==2.2.1
 fonttools==4.62.1
+funcy==2.0
 gensim==4.4.0
 HanTa==1.2.1
 ipykernel==7.2.0
@@ -26,6 +27,7 @@ matplotlib-inline==0.2.1
 narwhals==2.20.0
 nest-asyncio==1.6.0
 nltk==3.9.4
+numexpr==2.14.1
 numpy==2.4.4
 packaging==26.2
 pandas==3.0.2
@@ -38,6 +40,7 @@ psutil==7.2.2
 ptyprocess==0.7.0
 pure_eval==0.2.3
 Pygments==2.20.0
+pyLDAvis==3.4.1
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 PyYAML==6.0.3
@@ -46,6 +49,7 @@ regex==2026.4.4
 scikit-learn==1.8.0
 scipy==1.17.1
 seaborn==0.13.2
+setuptools==82.0.1
 six==1.17.0
 smart_open==7.6.0
 stack-data==0.6.3
