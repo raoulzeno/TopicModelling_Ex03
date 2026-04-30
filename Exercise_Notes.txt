@@ -30,11 +30,39 @@ Process to adapt the code for he German Federal Parliament speeches from SP and 
 1) Copy the Jupyter Notebook
 1.2) Adapt the stopword list to German
 2) Import the dataset
-3) Adapt Tokenization to the data structure (removing Emails e.g. might not be needed, but others might be), adapt Gensims simple_preprocess() for German (i.e. compound words need to be included, so max_len needs to be set higher) and deacc I will set to False for now (I don't want to de-accent it yet)
+3) Adapt Tokenization to the data structure (removing Emails e.g. might not be needed, but others might be), adapt Gensims simple_preprocess() for German (i.e. compound words need to be included, so max_len needs to be set higher) and deacc I will set to False for now (I don't want to de-accent it / keep diacretics)
 4) Lemmatization: WordNetLemmatizer should work, but a more German-Specific lemmatizer (such as HanTa) might yield better results (see https://nickyreinert.de/2020/2020-12-09-einfuehrung-in-stemming-und-lemmatisierung-deutscher-texte-mit-python/)
 5) LdaModel should work similarly, no adaptation required
 6) Similarly for the dominant topics
 7) Also the most representative sentence is language-independent
 8, 9, 10, 11, 12) The Visualizations stay the same but need to be adapted for a higher topic count (8 instead of 4, depending on the keywords)
 
-Difficulties: 
+Notes:
+- I will keep the default German stopword list for now, and extend as soon as I see non-topical keywords in the visualizations.
+- Import: Filtering for target_names: "FraktionderSchweizerischenVolkspartei" and "SozialdemokratischeFraktion" (although I think they are the only ones in the document)
+- Decision to remove the following from the source texts: "[PAGE xx]", maybe more depending on result
+- deacc=false, to keep diacretics (e.g. "natürlich" instead of "naturlich"), max_len=30 (maybe needs to be even higher, let's see)
+- Decision to keep WordNetLemmatizer for now, but maybe implement HanTa for better lemmatization results (cross-compare)
+- Heightened number of topics to 8, because 8 keywords were searched (lower if extracted topics are non-sensical)
+- First print_topics() insights: Some words are non-topical, so need to be added to stopword list (e.g. "müssen", "heute"). Visualzations should yield more insights.
+- Visualization "Word Clouds" insight: Topic 0 consists of mainly stopwords ("heute", "mehr", "müssen", "immer", "ja" etc.). Consequence: Extracting all keywords of this topic and add non-topical keywords to stopword list.
+- Decision to add to stopword list: "müssen", "heute", "mehr", "ja", "immer", "gibt", "schon", "geht" from topic 0 and "insbesonder", "deshalb", "wurde" from other topics.
+- As some of these are due to bad lemmatization, decision to use HanTa for lemmatization. Implementation straightforward with minimal change to the code.
+- Interesting: HanoverTagger is faster (10s) than WordNetLemmatizer (correction: False implementation)
+- Problem: The lemmatizer seems to not work (stopwords are not removed)
+        - Rewriting of the entire lemmatization script 
+        - As HanTa uses uppercasing for POS-tagging of nouns, replace simple_preprocess() with nltk.tokenize()
+        - Use of Gemini for getting the HanTa logic right
+        - HanTa lemmatizer is a lot slower, adding tqdm for progress
+        - With this implementation it worked :)
+- Insight Word Clouds second round: Still a lot of stopwords in topic 0. Decision to add to stopword_list: "möchte", "sagen", "frage", "bitte", "herr"
+- Lowering nrows for quicker lemmatization (end result will be on all of the texts)
+- Insight: The keywords appear to be a lot more topical
+- FineTuning: Using the entire rows, heightening number of topics (because two topics got smashed together)
+- Further FineTuning: Using filter_extremes(), adding more stopwords to list.
+- Last round of adding stopwords, plus filtering out words that have less than 2 characters.
+
+Problems:
+- Extracted keywords (for topics) irrelevant, with low meaning, at least 1 out of 8 is usually filler words or very short words.
+- Sentence Topic COloring for Documents failed
+- 
